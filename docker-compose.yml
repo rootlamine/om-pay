@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: ompay_postgres
+    restart: always
+    ports:
+      - "5437:5432"
+    environment:
+      POSTGRES_DB: ompay-db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: passer
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
